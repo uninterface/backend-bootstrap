@@ -42,6 +42,16 @@ Inputs and groups reference the displayed error through `aria-describedby` while
 
 `UiLayout.vue` fulfills `layout.linear.v1`, `layout.division.v1`, `layout.reactive.v1`, `layout.wrap.v1`, `layout.align.v1`, and `layout.scroll.v1`. It consumes resolved options from core, allocates keyed children, preserves them during prop updates, and supplies backend spacing and scroll focus treatment. It works without a provider ancestor and never detects desktop/mobile itself. See **UiLayout** in `@uninterface/uninterface` (`docs/api/components/UiLayout.md`) for exact supported combinations and host-height requirements. Browser geometry verification is required in addition to declarations and DOM tests.
 
+### Avatars
+
+`UiAvatar` supplies `avatar.v1`. An explicit `px` or `em` size sets both
+dimensions. Otherwise the avatar follows the scoped control-size strategy.
+The adapter uses Bootstrap's `.avatar` surface and tokens. The five steps
+retain the fallback font sizes from XS, SM, ordinary, LG and XL. Each surface
+is 3.25 times that step's font size (52px with 16px neutral text). The square
+shape uses the Bootstrap border radius. The adapter supplies the image and
+fallback content.
+
 ### Layout separators
 
 `UiLayout.vue` supplies `layout.separator.v1` for `UiSeparator`. It paints a
