@@ -15,7 +15,7 @@ Create `src/ui.theme.css`:
 
 :root {
   --uninterface-font-family: system-ui, sans-serif;
-  --bs-spacer-7: 1.25rem;
+  --bs-spacer-5: 1.25rem;
 }
 ```
 
@@ -23,9 +23,11 @@ Replace the direct backend stylesheet import in `src/main.ts` with
 `import './ui.theme.css'`. Leave application initialization unchanged. Import
 core's stylesheet separately if using core styling utilities.
 
-The example changes document typography and one native spacing token. That token
-also drives this adapter's ordinary layout peer separation and content insets;
-it does not uniformly scale every control. The stylesheet alone uses system fonts without downloads. Import font.css or font-bundled.css before it to select the backend set; supply your own assets when selecting another non-system family.
+The example changes document typography and the shared spacing token for
+ordinary content padding and the horizontal navbar's inline padding. Compact
+content uses `--bs-spacer-3`. Spacious content and ordinary layout peer
+separation use `--bs-spacer-7`. Keep these three content inset values positive
+and in ascending order. The stylesheet alone uses system fonts without downloads. Import font.css or font-bundled.css before it to select the backend set; supply your own assets when selecting another non-system family.
 
 ## Colors and other native tokens
 

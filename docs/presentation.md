@@ -8,6 +8,18 @@ This reference describes presentation policies, toolkit mappings and integration
 
 UiTable selects Bootstrap's native `--bs-table-cell-vertical-align: middle` so mixed single-line fields, read-only values and row actions share the row center. Its private cell-content part middle-aligns a direct button host, preserving the native button treatment through the announcement wrapper without an extra baseline line above it. Button icon slots use flex alignment to avoid a second inline text strut. Caption baseline export remains unchanged in authored baseline layouts. Native cell padding, control dimensions and ordinary multiline cell flow remain toolkit-owned; there are no invoice-specific offsets. Verify in a standards-mode document (`<!doctype html>`), including hover and different font metrics.
 
+## Content insets
+
+Ordinary `UiContent` and the horizontal `UiNavbar` inline inset use
+`--bs-spacer-5`, which defaults to `1rem`. Compact content uses
+`--bs-spacer-3` (`0.5rem`). Spacious content and the vertical navbar's
+inline inset use `--bs-spacer-7` (`1.5rem`).
+
+`inset="compact"` requires `content.inset.compact.v1` and
+`inset="spacious"` requires `content.inset.spacious.v1`. The inset applies to
+all sides in static and scrolling content. Keep custom values in ascending order from
+compact through ordinary to spacious. Allow room for visible control focus.
+
 ## Content wrapping in narrow regions
 
 UiContent allows an otherwise unbreakable word to wrap when it exceeds the available line width (`overflow-wrap: break-word`). This includes bare text and inline spans, independently of an enclosing card or paragraph. Ordinary word boundaries remain preferred; explicit descendant whitespace/wrapping rules retain ownership. The adapter supplies this default without author-side CSS, and without changing content insets or resize shares. Bootstrap's native card already provides equivalent inherited wrapping; UiContent also supplies it outside cards.
@@ -85,7 +97,7 @@ UiFlowLayout composes this view for content-sized peer items. Cross-axis alignme
 
 `UiNavbar.vue` fulfills `navbar.v1`: brand, navigation and action slots appear in order and wrap without automatic hiding or collapse controls. It provides navigation semantics and backend-owned presentation independently of UiApp. See **UiNavbar** in `@uninterface/uninterface` (`docs/api/components/UiNavbar.md`).
 
-`UiContent.vue` fulfills `content.inset.v1`: content insets fit within the full offered width, without a width cap, landmark, new surface or provider requirement. Insets coordinate with the navbar's horizontal spacing. See **UiContent** in `@uninterface/uninterface` (`docs/api/components/UiContent.md`).
+`UiContent.vue` fulfills `content.inset.v1`. Content insets fit within the full offered width. A horizontal navbar and ordinary content share their inline inset token. See [content insets](#content-insets) for this backend's values and **UiContent** in `@uninterface/uninterface` (`docs/api/components/UiContent.md`) for the shared contract.
 
 Viewport UiApp hosting measures its available height (hosting.viewport.v1). UiRegionLayout.vue fulfills layout.region-scroll.v1 for one named vertical group, with retained supporting regions and a keyboard-accessible overflow escape. See **application layouts** in `@uninterface/uninterface` (`docs/guides/application-layouts.md`).
 

@@ -9,15 +9,21 @@
   display: flow-root;
   width: 100%;
   min-width: 0;
-  padding: var(--bs-spacer-7);
+  padding: var(--bs-spacer-5);
   min-height: 0;
+}
+.bootstrap-content[data-inset='compact'] {
+  padding: var(--bs-spacer-3);
+}
+.bootstrap-content[data-inset='spacious'] {
+  padding: var(--bs-spacer-7);
 }
 .bootstrap-content[data-inset='none'] {
   padding: 0;
 }
 
 .bootstrap-navbar {
-  --bs-navbar-padding-x: var(--bs-spacer-7);
+  --bs-navbar-padding-x: var(--bs-spacer-5);
   box-sizing: border-box;
   width: 100%;
   gap: var(--bs-spacer-7);
@@ -2302,6 +2308,7 @@ body,
 
 /* Side-region navbars stack by orientation, independently of available width. */
 .bootstrap-navbar[data-navbar-orientation='vertical'] {
+  --bs-navbar-padding-x: var(--bs-spacer-7);
   flex-direction: column;
   flex-wrap: nowrap;
   align-items: stretch;

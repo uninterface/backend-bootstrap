@@ -129,6 +129,7 @@
       },
       "browser": [
         "testing/native-paint.spec.ts",
+        "testing/navbar-insets.spec.ts",
         "testing/collection-bootstrap-review.spec.ts",
         "testing/presentation.spec.ts",
         "testing/region-framing.spec.ts",
