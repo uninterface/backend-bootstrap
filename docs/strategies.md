@@ -13,6 +13,8 @@ Import the components and `uiControlSize` from `@uninterface/uninterface`, and c
 
 ## Control size
 
+UiBadge maps -2/-1 to a compact badge using native padding tokens and a smaller minimum height, 0 to the base badge, and 1/2 to `.badge-lg`. The native badge font size is retained.
+
 | Controls | Native levels and mapping |
 |---|---|
 | UiTextInput, UiSelect, UiCheckbox | -1 / 0 / 1 → sm / ordinary / lg |

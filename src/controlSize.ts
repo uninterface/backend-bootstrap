@@ -8,13 +8,15 @@ export function useControlSize(component: string) {
   const prefix =
     component === 'UiSwitch'
       ? 'switch'
-      : component === 'UiButton' || component === 'UiSegmentedSelect'
-        ? 'btn'
-        : component === 'UiCheckbox'
-          ? 'check'
-          : component === 'UiRadioGroup'
-            ? 'radio'
-            : 'form-control'
+      : component === 'UiBadge'
+        ? 'badge'
+        : component === 'UiButton' || component === 'UiSegmentedSelect'
+          ? 'btn'
+          : component === 'UiCheckbox'
+            ? 'check'
+            : component === 'UiRadioGroup'
+              ? 'radio'
+              : 'form-control'
   return computed(() => {
     if (result.value.status !== 'answered' || result.value.value === 0)
       return undefined
