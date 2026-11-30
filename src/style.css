@@ -3256,3 +3256,13 @@ body,
     inset-inline-start: 32.5%;
   }
 }
+
+/* A leaf's supplemental content stays inside its navigation target. */
+.bootstrap-navigation-surface .ui-nav-entry-end {
+  flex: none;
+  margin-inline-start: auto;
+  white-space: nowrap;
+}
+.bootstrap-navigation-surface .ui-nav-entry-end:empty {
+  display: none;
+}

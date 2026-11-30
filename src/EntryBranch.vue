@@ -16,7 +16,11 @@
   import { navbarContextKey } from './navbarContext'
   import EntryPopup from './EntryPopup.vue'
   import EntryCollapse from './EntryCollapse.vue'
-  import { useUiMenuIconColumn } from '@uninterface/uninterface/backend'
+  import {
+    UiNavEntryEnd,
+    useUiNavEntryEnd,
+    useUiMenuIconColumn,
+  } from '@uninterface/uninterface/backend'
   import type {
     UiEntryViewNode,
     UiEntryStatusViewBinding,
@@ -53,6 +57,8 @@
   const tree = computed(
     () => props.navigation && props.presentation === 'vertical-tree',
   )
+  const entryEnd = useUiNavEntryEnd()
+  const renderEnd = computed(() => (tree.value ? entryEnd() : undefined))
   const rail = computed(
     () =>
       props.navigation &&
@@ -324,7 +330,14 @@
           "
           :aria-label="node.entry.label"
           :aria-describedby="
-            node.entry.description ? `${id}-description-${index}` : undefined
+            [
+              node.entry.description ? `${id}-description-${index}` : '',
+              renderEnd && node.entry.kind !== 'submenu'
+                ? `${id}-end-${index}`
+                : '',
+            ]
+              .filter(Boolean)
+              .join(' ') || undefined
           "
           @click="
             (event: MouseEvent) => {
@@ -380,6 +393,12 @@
               {{ node.entry.description }}
             </small>
           </span>
+          <UiNavEntryEnd
+            v-if="renderEnd && node.entry.kind !== 'submenu'"
+            :id="`${id}-end-${index}`"
+            :entry="node.entry"
+            :render-end="renderEnd"
+          />
           <kbd v-if="node.entry.kind !== 'submenu' && node.entry.shortcut">
             {{ node.entry.shortcut }}
           </kbd>
