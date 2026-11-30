@@ -8,6 +8,14 @@ This reference describes presentation policies, toolkit mappings and integration
 
 UiTable selects Bootstrap's native `--bs-table-cell-vertical-align: middle` so mixed single-line fields, read-only values and row actions share the row center. Its private cell-content part middle-aligns a direct button host, preserving the native button treatment through the announcement wrapper without an extra baseline line above it. Button icon slots use flex alignment to avoid a second inline text strut. Caption baseline export remains unchanged in authored baseline layouts. Native cell padding, control dimensions and ordinary multiline cell flow remain toolkit-owned; there are no invoice-specific offsets. Verify in a standards-mode document (`<!doctype html>`), including hover and different font metrics.
 
+## Native text presentation
+
+This backend supplies `text.presentation.v1` for the core `uiTextStyle`
+binding. At a 16px root font size, steps -2 through 2 resolve to 12, 14, 16, 18 and 20px.
+The mapping uses `--bs-font-size-xs`, `--bs-font-size-sm`, `--bs-font-size-md`, then fixed `1.125rem` and `1.25rem` steps within the native large range. Line heights are 1.5 through step 0 and
+1.4 for steps 1 and 2. Weight steps resolve to 400, 600 and 700.
+Muted text uses `--bs-fg-2`.
+
 ## Content insets
 
 Ordinary `UiContent` and the horizontal `UiNavbar` inline inset use

@@ -1,6 +1,7 @@
 @import 'bootstrap/dist/css/bootstrap.css';
 
 @import './native-content.css';
+@import './text-presentation.css';
 
 .bootstrap-content {
   /* Bare text needs the same emergency wrapping as ordinary prose. */
