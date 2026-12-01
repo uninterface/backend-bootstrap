@@ -336,6 +336,29 @@
 .bootstrap-card[data-card-surface='tinted'] {
   background: var(--bootstrap-card-tint);
 }
+.bootstrap-card[data-ui-card-link-hovered] {
+  border-color: color-mix(in srgb, var(--bs-primary-fg) 65%, currentColor);
+}
+.bootstrap-card[data-ui-card-current] {
+  border-color: var(--bs-primary-fg);
+  background-color: color-mix(
+    in srgb,
+    var(--bs-primary-fg) 10%,
+    var(--bootstrap-card-base)
+  );
+}
+.bootstrap-card[data-ui-card-link-pressed] {
+  border-color: var(--bs-primary-fg);
+  background-color: color-mix(
+    in srgb,
+    var(--bs-primary-fg) 17%,
+    var(--bootstrap-card-base)
+  );
+}
+.bootstrap-card[data-ui-card-link-focus-visible] {
+  outline: 2px solid var(--bs-primary-fg);
+  outline-offset: -3px;
+}
 .bootstrap-card[data-card-border='dashed'] {
   --bootstrap-card-separator-style: dashed;
   border-style: dashed;
@@ -347,6 +370,24 @@
 .bootstrap-card[data-card-border='double'] {
   border-style: double;
   border-width: 3px;
+}
+.bootstrap-card[data-ui-card-link-disabled] {
+  border-style: dashed;
+  border-color: var(--bs-control-disabled-color);
+}
+.bootstrap-card[data-card-border='dashed'][data-ui-card-link-disabled] {
+  border-style: dotted;
+}
+@media (forced-colors: active) {
+  .bootstrap-card[data-ui-card-current],
+  .bootstrap-card[data-ui-card-link-pressed],
+  .bootstrap-card[data-ui-card-link-focus-visible] {
+    border-color: Highlight;
+    outline-color: Highlight;
+  }
+  .bootstrap-card[data-ui-card-link-disabled] {
+    border-color: GrayText;
+  }
 }
 .bootstrap-card > .card-header,
 .bootstrap-card > .card-body,
