@@ -11,7 +11,10 @@ UiTable selects Bootstrap's native `--bs-table-cell-vertical-align: middle` so m
 ## Native text presentation
 
 This backend supplies `text.presentation.v1` for the core `uiTextStyle`
-binding. At a 16px root font size, steps -2 through 2 resolve to 12, 14, 16, 18 and 20px.
+options through its ordinary stylesheet. With `maxLines`, the browser wraps
+text within its allocated width and draws an ellipsis on overflow.
+
+At a 16px root font size, size steps -2 through 2 resolve to 12, 14, 16, 18 and 20px.
 The mapping uses `--bs-font-size-xs`, `--bs-font-size-sm`, `--bs-font-size-md`, then fixed `1.125rem` and `1.25rem` steps within the native large range. Line heights are 1.5 through step 0 and
 1.4 for steps 1 and 2. Weight steps resolve to 400, 600 and 700.
 Muted text uses `--bs-fg-2`.
