@@ -1,5 +1,10 @@
 # Selection, feedback and panels
 
+This backend provides `layout.inline.v1` for peer layouts. Inline linear,
+flow, and start/end views use phrasing-compatible allocation and root
+wrappers with the same spacing policy as the ordinary layouts. Core uses
+that spacing policy for the inline grid.
+
 ## Single selection
 
 UiSelect uses Bootstrap 6 Combobox and Menu presentation with a button trigger and a popup listbox. It replaces the browser-native select picker; mobile users receive the same themed popup instead of an operating-system selector. Use the testing adapter rather than native `selectOption()` operations.
