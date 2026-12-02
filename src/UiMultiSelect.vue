@@ -8,11 +8,13 @@
     useUiFieldDescription,
     useUiFieldFailure,
     type UiMultiSelectViewProps,
+    type UiMultiSelectViewSlots,
   } from '@uninterface/uninterface/backend'
   import { useControlSize } from './controlSize'
   import { useSelectPopup } from './selectPopup'
   defineOptions({ inheritAttrs: false })
   const props = defineProps<UiMultiSelectViewProps>()
+  defineSlots<UiMultiSelectViewSlots>()
   const emit = defineEmits<{
     update: [value: string[]]
     clear: []
@@ -25,13 +27,15 @@
   const description = useUiFieldDescription(() => props.binding, 'replace-help')
   const invalid = useUiFieldFailure(() => props.binding)
   const size = useControlSize('UiMultiSelect')
+  const selected = computed(() =>
+    props.value.map((value) => ({
+      value,
+      label:
+        props.options.find((option) => option.value === value)?.label ?? value,
+    })),
+  )
   const label = computed(() =>
-    props.value
-      .map(
-        (key) =>
-          props.options.find((option) => option.value === key)?.label ?? key,
-      )
-      .join(', '),
+    selected.value.map((option) => option.label).join(', '),
   )
   const popup = useSelectPopup({
     root,
@@ -97,6 +101,9 @@
         [
           description,
           status.message ? `${binding.id}-source-status` : undefined,
+          $slots.value && value.length
+            ? `${binding.id}-selected-label`
+            : undefined,
         ]
           .filter(Boolean)
           .join(' ') || undefined
@@ -107,7 +114,22 @@
         class="combobox-value"
         :class="{ 'combobox-placeholder': !value.length }"
       >
-        <span>{{ label || placeholder || '\u00a0' }}</span>
+        <span
+          v-if="$slots.value && value.length"
+          aria-hidden="true"
+        >
+          <template
+            v-for="(option, index) in selected"
+            :key="option.value"
+          >
+            <template v-if="index">,</template>
+            <slot
+              name="value"
+              v-bind="option"
+            />
+          </template>
+        </span>
+        <span v-else>{{ label || placeholder || '\u00a0' }}</span>
       </span>
       <svg
         class="combobox-caret"
@@ -158,8 +180,20 @@
           :aria-selected="value.includes(option.value)"
           :disabled="!available || option.disabled"
           :aria-disabled="!available || option.disabled || undefined"
+          :aria-label="$slots.option ? option.label : undefined"
         >
-          <span class="menu-item-content">{{ option.label }}</span>
+          <span class="menu-item-content">
+            <span
+              v-if="$slots.option"
+              aria-hidden="true"
+            >
+              <slot
+                name="option"
+                v-bind="option"
+              />
+            </span>
+            <template v-else>{{ option.label }}</template>
+          </span>
           <span
             class="menu-item-check"
             aria-hidden="true"
@@ -195,6 +229,13 @@
       @click="clear"
     />
   </div>
+  <span
+    v-if="$slots.value && value.length"
+    :id="`${binding.id}-selected-label`"
+    class="visually-hidden"
+  >
+    {{ label }}
+  </span>
   <span
     :id="`${binding.id}-source-status`"
     :data-uninterface-source-state="status.state"

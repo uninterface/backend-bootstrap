@@ -1,9 +1,15 @@
 # Selection, feedback and panels
 
+## Single-select display slots
+
 This backend provides `layout.inline.v1` for peer layouts. Inline linear,
 flow, and start/end views use phrasing-compatible allocation and root
 wrappers with the same spacing policy as the ordinary layouts. Core uses
 that spacing policy for the inline grid.
+
+
+`UiSelect` supports both display slots through its existing combobox button and option button content. The adapter keeps Bootstrap's popup and focus behavior and uses the entry label for accessible naming and type-ahead.
+The backend declares `input.select.single.v2` and both rich presentation capabilities.
 
 ## Single selection
 
@@ -16,6 +22,8 @@ Arrow keys navigate enabled options; Home/End reach their boundaries. Printable 
 Single and multiple pickers share a private native bridge and popup lifecycle. Vue owns the accepted value and label; Bootstrap provides menu positioning and base keyboard mechanics. The popup uses the Popover top layer while retaining its DOM ownership. The single trigger remains a direct form-control sibling of its label, allowing Bootstrap's native floating-label selectors, sizing and validation presentation to apply. Focus, naming, descriptions and consumer attributes/listeners target the actual trigger.
 
 ## Multiple selection
+
+`UiMultiSelect` supports `input.select.multiple.v2`. The option slot fills the menu content and the value slot renders each item in the existing selected summary. It also declares both rich rendering capabilities.
 
 UiMultiSelect uses Bootstrap 6 Combobox mechanics and native combobox/menu styling, with a one-row selected-label summary and an inset btn-close clear control. The popup uses the Popover top layer while remaining in its owning DOM scope. Vue owns selected values and display; the native bridge delegates selection requests without maintaining a second business value. It edits the complete field-owned string array; codecs translate business values. Clearing preserves loaded disabled selections and is available only when editable memberships exist in a ready source. Missing selected choices remain visible and removable after a ready response. Pending/error sources retain current values and block candidate edits. This is separate from UiSelect's single-value surface.
 

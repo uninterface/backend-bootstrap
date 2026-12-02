@@ -8,12 +8,14 @@
     useUiFieldDescription,
     useUiFieldFailure,
     type UiSelectViewProps,
+    type UiSelectViewSlots,
   } from '@uninterface/uninterface/backend'
   import { useControlSize } from './controlSize'
   import { floatingLabelKey } from './fieldLayout'
   import { useSelectPopup } from './selectPopup'
   defineOptions({ inheritAttrs: false })
   const props = defineProps<UiSelectViewProps>()
+  defineSlots<UiSelectViewSlots>()
   const emit = defineEmits<{
     update: [value: string]
     blur: []
@@ -78,7 +80,11 @@
     :aria-invalid="binding.invalid || undefined"
     :aria-busy="binding.validating || status.pending || undefined"
     :aria-describedby="
-      [description, status.message ? `${binding.id}-source-status` : undefined]
+      [
+        description,
+        status.message ? `${binding.id}-source-status` : undefined,
+        $slots.value ? `${binding.id}-selected-label` : undefined,
+      ]
         .filter(Boolean)
         .join(' ') || undefined
     "
@@ -90,7 +96,9 @@
       class="combobox-value"
       :class="{ 'combobox-placeholder': isPlaceholder }"
     >
-      <span>{{ label || '\u00a0' }}</span>
+      <span :aria-hidden="$slots.value ? true : undefined">
+        <slot name="value">{{ label || '\u00a0' }}</slot>
+      </span>
     </span>
     <svg
       class="combobox-caret"
@@ -140,10 +148,23 @@
         :data-bs-label="option.label"
         :data-uninterface-key="option.value"
         :aria-selected="value === option.value"
+        :aria-label="$slots.option ? option.label : undefined"
         :disabled="!available || option.disabled"
         :aria-disabled="!available || option.disabled || undefined"
       >
-        <span class="menu-item-content">{{ option.label }}</span>
+        <span
+          class="menu-item-content"
+          :aria-hidden="$slots.option ? true : undefined"
+        >
+          <!-- Bootstrap stacks menu content children. Group the inline slot into one child. -->
+          <span v-if="$slots.option">
+            <slot
+              name="option"
+              v-bind="option"
+            />
+          </span>
+          <template v-else>{{ option.label }}</template>
+        </span>
         <span
           class="menu-item-check"
           aria-hidden="true"
@@ -169,6 +190,13 @@
       {{ status.message }}
     </div>
   </div>
+  <span
+    v-if="$slots.value"
+    :id="`${binding.id}-selected-label`"
+    class="visually-hidden"
+  >
+    {{ label }}
+  </span>
   <span
     :id="`${binding.id}-source-status`"
     :data-uninterface-source-state="status.state"
