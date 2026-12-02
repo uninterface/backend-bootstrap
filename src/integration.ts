@@ -13,5 +13,6 @@ export default {
     aliases: { zh: 'zh-Hans' },
   },
   icons,
+  measurements: { 'navigation-rail-inline-size': '3.25rem' },
   create: () => ({}),
 } satisfies UiBackendIntegration
