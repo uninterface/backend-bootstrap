@@ -2,6 +2,8 @@
 
 The mappings below use selected artwork from Bootstrap Icons from `@iconify-json/bi` 1.2.7 in local Vue templates. The license texts in this directory apply to the distributed artwork.
 
+The bundled catalogue uses the native Bootstrap Icons `viewBox="0 0 16 16"` for every glyph. That viewBox defines the drawing coordinates. Display sizes such as 16, 24, and 32 px scale the same drawing to different icon boxes. A 24 px icon uses the full 24 px square while retaining the 16-unit viewBox and the glyph's original padding and proportions. [Bootstrap Icons Envelope examples](https://icons.getbootstrap.com/icons/envelope/)
+
 `create` reuses the plus component. Each semantic name remains independently overridable. `first` and `last` use directional metadata. Sort artwork retains its direction.
 
 | Meaning | Artwork |
@@ -40,7 +42,7 @@ The three sort assets retain the upstream 16×16 viewports: [arrow-down-up](http
 
 For new mappings, inspect the supported icon set first and retain suitable native artwork. Transform it only when the required variant is absent; draw new artwork only when the set cannot express the meaning. Record the source/version, license and reason for each transformation or custom asset. See `@uninterface/uninterface` documentation at `docs/contracts/icon.md#backend-artwork-selection`.
 
-Common `settings` uses `gear` from the pinned collection/version above. Its upstream 16×16 viewport is retained so the gear fills and centers within the square icon frame. Paths are preserved without rotation or redrawing; the existing asset license applies.
+Common `settings` uses `gear` from the pinned collection/version above and retains the upstream path and viewBox. The existing asset license applies.
 
 The common `filter` asset retains the upstream Bootstrap Icons [funnel](https://icons.getbootstrap.com/icons/funnel/) path and 16×16 viewport.
 

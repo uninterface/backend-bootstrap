@@ -68,22 +68,27 @@ test('native button variants and indicators follow the declared treatments', () 
     },
   ))
 
-test('settings icon uses the native 16px artwork viewport', () =>
+test('catalogue icons retain the native Bootstrap viewport and preserve overrides', () =>
   withBuiltDomFixture(
     build,
     new URL('./fixtures/common-icons.ts', import.meta.url),
-    async ({ mount }) => {
+    async ({ mount, uiIconNames }) => {
       for (const custom of [false, true]) {
         const app = await mount(custom)
         try {
-          const gear = app.host.querySelector(
-            '[data-icons] [data-icon="settings"] svg',
+          const icons = app.host.querySelectorAll('[data-icons] [data-icon]')
+          assert.deepEqual(
+            Array.from(icons, (icon) => icon.getAttribute('data-icon')),
+            Array.from(uiIconNames),
           )
-          assert.equal(
-            gear.getAttribute('viewBox'),
-            '0 0 16 16',
-            'Bootstrap gear artwork uses its native 16px viewport, filling and centering in the icon frame',
-          )
+          for (const [index, name] of uiIconNames.entries()) {
+            const svg = icons[index].querySelector('svg')
+            assert.equal(
+              svg?.getAttribute('viewBox'),
+              custom && name === 'add' ? '0 0 24 24' : '0 0 16 16',
+              name,
+            )
+          }
         } finally {
           app.dispose()
         }

@@ -1,6 +1,9 @@
 import { h } from 'vue'
 import { UiIcon } from '@uninterface/uninterface'
+import { uiIconNames } from '@uninterface/uninterface/icons'
 import { createUiApplication } from '@uninterface/uninterface/setup'
+
+export { uiIconNames }
 
 export async function mount(custom = false) {
   const host = document.createElement('div')
@@ -8,7 +11,11 @@ export async function mount(custom = false) {
   const app = createUiApplication(
     {
       render: () =>
-        h('section', { 'data-icons': '' }, [h(UiIcon, { name: 'settings' })]),
+        h(
+          'section',
+          { 'data-icons': '' },
+          uiIconNames.map((name) => h(UiIcon, { key: name, name })),
+        ),
     },
     {
       icons: custom
