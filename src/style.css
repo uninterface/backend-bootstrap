@@ -1145,6 +1145,10 @@ body,
   inline-size: max-content;
 }
 .bootstrap-navigation-rail-item.nav-link {
+  --bs-menu-icon-size: var(
+    --uninterface-measure-navigation-rail-icon-size,
+    1rem
+  );
   position: relative;
   justify-content: center;
   inline-size: calc(
@@ -1152,6 +1156,9 @@ body,
       var(--bs-nav-link-border-width)
   );
   aspect-ratio: 1;
+}
+.bootstrap-navigation-rail-item > .bootstrap-entry-icon {
+  font-size: var(--bs-menu-icon-size);
 }
 /* A rail keeps every icon centered. The disclosure fits in the trailing
    padding instead of allocating a second full icon column to branch rows. */
