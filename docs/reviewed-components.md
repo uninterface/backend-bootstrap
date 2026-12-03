@@ -32,7 +32,9 @@ UiUploadRegion uses a workflow binding with retained-field or service destinatio
 
 The upload group is excluded from ordinary Tab traversal (tabindex=-1 while enabled); Tab visits the chooser/actions directly. Named fallback focus remains available when no action accepts focus. Native Bootstrap icon-button focus is retained.
 
-The upload boundary uses native form-control with the existing adapter layout. This establishes Bootstrap's scoped control tokens, native focus ring and disabled background/border/foreground; aria-disabled maps those native disabled tokens onto the group root. The adapter preserves containment-aware focus offsets. Shared input-frame wrappers also lose their focus target when disabled; live disabling releases internal surface focus, and upload recovery cannot focus a disabled region.
+The upload boundary uses native form-control, with a dotted border on request. This establishes Bootstrap's scoped control tokens, native focus ring and disabled background/border/foreground; aria-disabled maps those native disabled tokens onto the group root. The adapter preserves containment-aware focus offsets. Shared input-frame wrappers also lose their focus target when disabled; live disabling releases internal surface focus, and upload recovery cannot focus a disabled region.
+
+In forced colors, eligible drag-over shows a system-highlight stroke inside the form-control perimeter. The keyboard focus ring retains its own placement.
 
 Verify appearance and geometry in the browser, including zoom and RTL.
 

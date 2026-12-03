@@ -904,7 +904,8 @@ body,
   flex-wrap: wrap;
   min-inline-size: 0;
 }
-.bootstrap-input-frame[aria-disabled='true'] {
+.bootstrap-input-frame[aria-disabled='true'],
+.bootstrap-upload-region[aria-disabled='true'] {
   color: var(--bs-control-disabled-color);
   background: var(--bs-control-disabled-bg);
   border-color: var(--bs-control-disabled-border-color);
@@ -1281,8 +1282,6 @@ body,
   flex-direction: column;
   align-items: stretch;
   gap: var(--bs-spacer);
-  border: var(--bs-border-width) solid var(--bs-border-color);
-  border-radius: var(--bs-radius-5);
   padding: var(--bs-spacer);
 }
 .bootstrap-upload-region[data-extent='compact'] {
@@ -1316,17 +1315,24 @@ body,
   inline-size: 1.25em;
   block-size: 1.25em;
 }
-.bootstrap-upload-region[data-drop-ready] {
-  border-style: dashed;
+.bootstrap-upload-region[data-boundary='dotted'] {
+  border-style: dotted;
 }
 .bootstrap-upload-region[data-dragging] {
   border-color: var(--bs-primary);
   box-shadow: inset 0 0 0 2px var(--bs-primary);
 }
-.bootstrap-upload-region[aria-disabled='true'] {
-  color: var(--bs-control-disabled-color);
-  background: var(--bs-control-disabled-bg);
-  border-color: var(--bs-control-disabled-border-color);
+@media (forced-colors: active) {
+  /* Forced colors suppress the inset shadow. Keep drag paint inside the frame.
+     https://www.w3.org/TR/css-color-adjust-1/#forced-colors-properties */
+  .bootstrap-upload-region[data-dragging]::before {
+    content: '';
+    position: absolute;
+    inset: 5px;
+    border: 2px solid Highlight;
+    border-radius: inherit;
+    pointer-events: none;
+  }
 }
 .bootstrap-upload-feedback,
 .bootstrap-upload-name {

@@ -63,7 +63,7 @@ The following mappings describe this installed adapter. Shared strategy requests
 
 | Backend | Presentation and concrete adaptation |
 |---|---|
-| Bootstrap 6 alpha | Native icon button with Bootstrap upload artwork opens a hidden file input; native progress/spinner and buttons. No dedicated upload-region component; themed outer boundary supplies the shared region contract |
+| Bootstrap 6 alpha | Native form-control surface with a Bootstrap icon button that opens a hidden file input, plus native progress and buttons |
 
 ### Notice variants
 

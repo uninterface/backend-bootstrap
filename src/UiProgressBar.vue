@@ -18,7 +18,9 @@
     :aria-valuemax="max"
     :aria-valuenow="value ?? undefined"
   >
+    <!-- Start measured width from its own value when the moving segment ends. -->
     <div
+      :key="value === null ? 'indeterminate' : 'determinate'"
       class="progress-bar"
       :class="`theme-${color}`"
       :style="{ width: fraction === null ? undefined : `${fraction * 100}%` }"

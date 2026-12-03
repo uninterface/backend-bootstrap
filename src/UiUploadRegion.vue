@@ -42,6 +42,7 @@
     :data-upload-error="!!issue || undefined"
     :data-upload-recovery="!!issue || !!progress?.canRetry || undefined"
     class="form-control bootstrap-control-focus bootstrap-upload-region"
+    :data-boundary="boundary"
     :data-extent="extent"
     :style="
       allocatedHeight === undefined
