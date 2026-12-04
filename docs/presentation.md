@@ -250,6 +250,8 @@ UiInputFrame composes sub-inputs and supporting content into one input-styled co
 
 ## Shared input frames
 
+`UiNumberInput` uses Bootstrap's form-adorn surface and button state styling. The stack puts plus above minus at the trailing edge within the normal field height. The split puts minus and plus on opposite logical edges. Bootstrap has no dedicated stepper in the pinned version, and browser numeric inputs sanitize the field's localized draft.
+
 Framed text editors support `maxWidthCharacters` as an approximate character-cell display cap (`input.frame.sizing.v2`), applied to the real editor allocation while the inner input fills it. It never supplies maxlength or changes parsing. UiInputFrameSpacer receives remaining logical inline space through an automatic start margin after editor growth; it is decorative and has no tab stop. The price example uses eleven cells for ten digits plus a decimal separator and places the spacer after USD. Narrow-width/RTL geometry remains subject to browser verification.
 
 Bootstrap 6 form-control/form-adorn and form-ghost provide the surface and editors. A div replaces the single-input label container so multiple named inputs and buttons are valid. Disabled and invalid focus states use native --bs-control-* and --bs-*-focus-ring tokens. Sizes use native form-control-sm/lg.
