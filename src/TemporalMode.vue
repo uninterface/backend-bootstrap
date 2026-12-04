@@ -33,7 +33,7 @@
       () => props.disabled,
     )
   const { setEngaged } = useUiControlFrameParticipant({
-    focus: async () => null,
+    focus: async () => false,
   })
   defineExpose({ focus })
   const entries = computed<UiEntryViewNode[]>(() =>
