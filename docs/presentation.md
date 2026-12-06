@@ -327,3 +327,11 @@ Default infinite loading/completion feedback is centered and subordinate to reco
 ## Progress bars
 
 Standalone and upload-hosted bars share `UiProgressBar.vue` and `progress.bar.v1`. Both measured and unknown progress use horizontal bars. See the [shared progress guide](progress.md) for this backend’s native mapping, precise range, semantic color and reduced-motion adaptations. The producer retains operation and announcement ownership.
+
+## Inline trees
+
+A successfully loaded empty root invokes the dedicated empty slot with Core's localized UiEmpty default or the authored replacement. It renders once outside the tree role, with no status role, live region or extra focus target. Root loading uses its own status node. Empty lazy branches display as leaves.
+
+The inline tree uses Bootstrap list-group rows, native button classes, and the backend disclosure icons. The tree keyboard and focus helper implements the hierarchical interaction over the rendered rows. Multiple selection composes the same Bootstrap `.check` input used by checkbox fields into each row.
+
+Each depth advances by the width of the disclosure column when space permits. In narrow trees, the step shrinks with the available width before the total inset reaches its cap. The tree's list group sets Bootstrap's border-width token to zero for continuous rows.
