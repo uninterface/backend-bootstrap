@@ -1,4 +1,5 @@
 <script setup lang="ts">
+  import { uiNativeAttributes } from '@uninterface/uninterface/backend'
   import { useUiZView } from '@uninterface/uninterface/backend'
   useUiZView()
 
@@ -66,7 +67,7 @@
 <template>
   <button
     ref="element"
-    v-bind="$attrs"
+    v-bind="uiNativeAttributes($attrs, 'select')"
     :id="binding.id"
     type="button"
     role="combobox"
