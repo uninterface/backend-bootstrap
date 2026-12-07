@@ -15,7 +15,6 @@
     close: []
     activate: [key: string]
     expand: [key: string, open: boolean]
-    retry: [key?: string]
   }>()
   const {
     host,
@@ -70,7 +69,6 @@
         "
         @activate="activated"
         @expand="expanded"
-        @retry="$emit('retry', $event)"
       >
         <template #entry="scope">
           <slot

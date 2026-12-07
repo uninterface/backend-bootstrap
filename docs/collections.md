@@ -1,6 +1,6 @@
 # Collection presentation
 
-UiList, UiTable and UiPaginator implement `list.view.v1`, `table.view.v1` and `paginator.view.v1`. UiTableColumn is a logical core declaration. The application owns the shared list session and explicitly loads/disposes it. Views never load on mounting or reprocess accepted source rows.
+UiList, UiTable and UiPaginator implement `list.view.v2`, `table.view.v2` and `paginator.view.v1`. UiTableColumn is a logical core declaration. The application owns the shared list session and explicitly loads/disposes it. Views never load on mounting or reprocess accepted source rows.
 
 Native table, form-check-input, form-select/form-control and Bootstrap button treatments; no competing collection engine or ornamental selection indicator.
 
@@ -30,7 +30,7 @@ DOM verification covers mode changes and native configuration; browser acceptanc
 
 ## Shared collection presentation
 
-UiCollectionView implements collection.view.v1 through UiTable for tables and a native card/list composition for cards-full-width/cards-grid. Field declarations and UiCollectionButton actions are shared. Selection checkboxes live inside UiCard headers; selected cards use the backend primary theme token for an inset outline, independent of keyboard focus. Native controls and application-owned theme customization still apply. Header/leading/media/overlay groups, labeled details and action footers are backend-owned; business declarations need no backend styles. Card-grid/full-width changes retain card identity. See the core collection-view guide for placement ordering, empty-output limits and editor lifetime; real-browser geometry acceptance remains separate from DOM verification.
+UiCollectionView implements collection.view.v2 through UiTable for tables and a native card/list composition for cards-full-width/cards-grid. Field declarations and UiCollectionButton actions are shared. Selection checkboxes live inside UiCard headers; selected cards use the backend primary theme token for an inset outline, independent of keyboard focus. Native controls and application-owned theme customization still apply. Header/leading/media/overlay groups, labeled details and action footers are backend-owned; business declarations need no backend styles. Card-grid/full-width changes retain card identity. See the core collection-view guide for placement ordering, empty-output limits and editor lifetime; real-browser geometry acceptance remains separate from DOM verification.
 
 ## Empty presentation
 
@@ -38,7 +38,7 @@ UiEmpty implements `empty.v1` using Bootstrap layout utilities. It supports opti
 
 ## Read failure placement
 
-Core supplies default UiNotice error content with a Retry action; custom error slots remain supported. This backend hosts initial failures in the data area, replacement failures above retained data outside its scrollport, and append failures after existing items. Bounded allocation reserves space for the replacement notice and gives the remaining height to the rows. Bootstrap tables use a spanning body row for initial failure and place append recovery after the table within the collection scrollport. The collection owns one status announcement; the default notice does not announce again or offer dismissal. Recovery focus is coordinated through the actual table/list target. Verify narrow/RTL wrapping and fixed-header scrolling in a browser as well as DOM/control behavior.
+Failed initial and replacement reads use the ordinary collection empty area. Core supplies the error cause and hides rows and counts until the next read. Bootstrap tables place the empty content in a spanning body row. A failed append keeps accepted rows and scroll position. The continuation position shows the localized failure message or the application’s `#infinity-error` content. Authored recovery actions use the guarded retry provided to that slot. Verify bounded placement and focus recovery with the application’s chosen action.
 
 ## Header sorting
 

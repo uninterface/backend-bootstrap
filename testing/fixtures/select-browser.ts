@@ -66,7 +66,7 @@ const app = createUiApplication({
       )
     return h('section', { 'data-testid': 'editor-0' }, [
       h(UiField, { field, label: 'Choice' }, () =>
-        h(UiSelect, { control: duplicateChoices }),
+        h(UiSelect, { control: duplicateChoices, multiple: true }),
       ),
       h('output', { 'data-testid': 'value' }, field.state.input),
     ])

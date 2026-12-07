@@ -39,18 +39,10 @@
     </ol>
     <div
       v-if="status?.message"
-      role="status"
+      :role="status.failed ? undefined : 'status'"
       :aria-busy="status.pending || undefined"
     >
       {{ status.message }}
-      <button
-        type="button"
-        class="btn-link"
-        v-if="status.failed"
-        @click="retry?.()"
-      >
-        {{ status.retryLabel }}
-      </button>
     </div>
   </nav>
 </template>

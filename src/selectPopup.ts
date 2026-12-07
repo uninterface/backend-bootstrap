@@ -50,7 +50,6 @@ export function useSelectPopup(options: {
         !event.ctrlKey &&
         !event.metaKey &&
         !event.altKey)
-    if (activates) requestLoad()
     if (activates && !native && initialization) {
       const version = intent
       pendingOpen = true

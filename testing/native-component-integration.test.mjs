@@ -162,6 +162,9 @@ test('collection footer slots follow the native DOM order', () =>
           parts.map((part) => part.dataset.part),
           ['info', 'size', 'paginator', 'jumper'],
         )
+        const size = example.host.querySelector('[data-part="size"] select')
+        assert.ok(size)
+        assert.equal(size.multiple, false)
       } finally {
         example.dispose()
       }

@@ -241,6 +241,7 @@
     :data-uninterface-source-state="status.state"
     class="visually-hidden bootstrap-select-status"
     role="status"
+    :aria-live="status.state === 'error' ? 'off' : undefined"
   >
     {{ status.message }}
   </span>

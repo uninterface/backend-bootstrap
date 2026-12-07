@@ -30,6 +30,10 @@ test('Bootstrap single picker typeahead cycles duplicate labels and commits one 
   await expect(picker.control).toHaveAttribute('aria-expanded', 'false')
   await expect(picker.control).toBeFocused()
   await picker.open()
+  await expect(await picker.popupSurface()).not.toHaveAttribute(
+    'aria-multiselectable',
+    'true',
+  )
   await page.keyboard.press('End')
   await expect(choices.nth(1)).toBeFocused() // Last enabled choice.
   await page.keyboard.press('Home')

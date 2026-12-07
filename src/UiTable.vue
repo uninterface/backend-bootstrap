@@ -57,20 +57,6 @@
     :data-collection-full="height === 'full' || undefined"
   >
     <div
-      v-if="failed && failurePlacement === 'replacement' && !loading"
-      ref="failure"
-      class="bootstrap-collection-failure"
-      data-collection-failure="replacement"
-    >
-      <slot
-        name="error"
-        :placement="failurePlacement!"
-        :error="error"
-        :retry="retry"
-        :can-retry="canRetry"
-      />
-    </div>
-    <div
       ref="root"
       v-bind="$attrs"
       class="bootstrap-collection"
@@ -256,38 +242,20 @@
               </p>
             </td>
           </tr>
-          <tr
-            v-if="
-              empty || (failed && failurePlacement === 'initial' && !loading)
-            "
-          >
+          <tr v-if="empty">
             <td
               :colspan="
                 Math.max(1, columns.length + (selection === 'none' ? 0 : 1))
               "
             >
-              <template v-if="failed">
-                <div
-                  v-if="failed && failurePlacement === 'initial' && !loading"
-                  ref="failure"
-                  class="bootstrap-collection-failure"
-                  data-collection-failure="initial"
+              <div data-collection-empty>
+                <slot
+                  name="empty"
+                  :cause="emptyCause!"
                 >
-                  <slot
-                    name="error"
-                    :placement="failurePlacement!"
-                    :error="error"
-                    :retry="retry"
-                    :can-retry="canRetry"
-                  />
-                </div>
-              </template>
-              <slot
-                v-else
-                name="empty"
-              >
-                <Empty :label="message" />
-              </slot>
+                  <Empty :label="message" />
+                </slot>
+              </div>
             </td>
           </tr>
           <tr
@@ -306,9 +274,8 @@
                 data-collection-failure="append"
               >
                 <slot
-                  name="error"
-                  :placement="failurePlacement!"
-                  :error="error"
+                  name="infinity-error"
+                  :error="error!"
                   :retry="retry"
                   :can-retry="canRetry"
                 />
@@ -421,9 +388,8 @@
         data-collection-failure="append"
       >
         <slot
-          name="error"
-          :placement="failurePlacement!"
-          :error="error"
+          name="infinity-error"
+          :error="error!"
           :retry="retry"
           :can-retry="canRetry"
         />

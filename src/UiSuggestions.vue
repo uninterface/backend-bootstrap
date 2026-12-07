@@ -119,6 +119,7 @@
         v-if="message"
         class="menu-text"
         role="status"
+        :aria-live="status === 'error' ? 'off' : undefined"
       >
         <small v-if="results.length">{{ message }}</small>
         <template v-else>{{ message }}</template>

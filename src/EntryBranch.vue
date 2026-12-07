@@ -38,7 +38,6 @@
     close: []
     activate: [key: string]
     expand: [key: string, open: boolean]
-    retry: [key?: string]
   }>()
   defineSlots<{
     entry(props: {
@@ -238,7 +237,6 @@
           group
           @activate="$emit('activate', $event)"
           @expand="(key, open) => $emit('expand', key, open)"
-          @retry="$emit('retry', $event)"
         >
           <template #entry="scope">
             <slot
@@ -463,7 +461,6 @@
             @close="$emit('close')"
             @activate="$emit('activate', $event)"
             @expand="(key, open) => $emit('expand', key, open)"
-            @retry="$emit('retry', $event)"
           >
             <template #entry="scope">
               <slot
@@ -486,17 +483,9 @@
       :role="navigation ? undefined : 'none'"
       class="menu-text"
     >
-      <span role="status">{{ status.message }}</span>
-      <button
-        v-if="status.failed"
-        type="button"
-        class="bootstrap-menu-retry bootstrap-control-focus btn-text theme-primary"
-        :role="navigation ? undefined : 'menuitem'"
-        :tabindex="navigation ? undefined : -1"
-        @click="$emit('retry', parentKey)"
-      >
-        {{ status.retryLabel }}
-      </button>
+      <span :role="status.failed ? undefined : 'status'">
+        {{ status.message }}
+      </span>
     </li>
   </ul>
 </template>

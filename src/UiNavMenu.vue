@@ -16,7 +16,6 @@
   defineEmits<{
     activate: [key: string]
     expand: [key: string, open: boolean]
-    retry: [key?: string]
   }>()
   const navigationSurface = navigationRef<HTMLElement>()
   const navigationOverlay = useUiOverlayTarget()
@@ -61,7 +60,6 @@
       :label="binding.label"
       @activate="$emit('activate', $event)"
       @expand="(key, open) => $emit('expand', key, open)"
-      @retry="$emit('retry', $event)"
     >
       <template #entry="scope">
         <slot
