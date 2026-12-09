@@ -4,7 +4,7 @@
 
 This adapter uses Bootstrap 6.0.0-alpha.1. Use its native CSS tokens; Bootstrap 5
 recipes may refer to different variables, classes or Sass configuration.
-Component defaults remain native; typography uses the documented Uninterface font defaults.
+Component defaults and the recommended font stack follow Bootstrap.
 
 ## One application stylesheet
 
@@ -73,8 +73,8 @@ card treatment](presentation.md#cards-and-hierarchy)
 
 ## Default font delivery
 
-See the [default font set and licenses](typography.md). Use `docs/guides/typography.md` in
-Core for delivery and font overrides.
+See [typography and fonts](typography.md) for the native stack, optional web
+fonts, and licenses. Use `docs/guides/typography.md` in Core for font overrides.
 
 ## Shared input frame coverage
 

@@ -28,7 +28,7 @@ Add `@vitejs/plugin-vue` to the Vite configuration. This adapter needs only the 
 ## Initialize the application
 
 Continue at **Initialize the application** in the installed Core guide.
-Its example already includes `@uninterface/backend/style.css`.
+Use the typography imports below for this adapter.
 The stylesheet includes the full Bootstrap CSS and its global document styles. Use the packaged stylesheet when customizing this adapter.
 
 The integration loads native Bootstrap JavaScript for Uninterface controls in the browser. Keep additional Bootstrap JavaScript instances and validation engines off these controls. See [collection SSR and hydration](collections.md#server-rendering-and-hydration) for server-integration limits.
@@ -41,9 +41,16 @@ load the augmentation.
 
 ## Typography
 
-See the [default font set](typography.md#default-font-set). Follow
-`docs/guides/typography.md` in the installed Core package to enable it
-or choose a different font set.
+Import this adapter’s native font stack before its backend stylesheet:
+
+```ts
+import '@uninterface/backend/font.css'
+import '@uninterface/backend/style.css'
+```
+
+For CDN or local delivery, use an [optional web font entry](typography.md#default-font-set)
+in place of `font.css`. See the [native font stack](typography.md#native-font-stack)
+for the family order and application override.
 
 ## Check the assembled application
 

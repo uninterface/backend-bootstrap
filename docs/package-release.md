@@ -8,6 +8,10 @@ npm run build
 npm pack ./dist/package
 ```
 
+The build generates the published `font.css` from `src/font.typography.json`.
+The source build uses a Core development package with `createUiTypographyCss`
+from `@uninterface/uninterface/vite`.
+
 `dist/package` contains the public package manifest, compiled view and test adapter modules, declarations, CSS, and licenses. Each public `.vue` subpath resolves to its own ESM entry. The package shares Vue and Core with the application through peer dependencies and uses Bootstrap `6.0.0-alpha.1` as an external dependency.
 
 The release workflow in `.github/workflows/publish.yml` checks the packed exports and installs the tarball under `@uninterface/backend`. It type-checks and builds a fresh consumer and runs Chromium checks in development and production.
