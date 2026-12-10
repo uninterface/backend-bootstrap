@@ -1,6 +1,6 @@
 {
   "name": "@uninterface/backend-bootstrap",
-  "version": "6.0.0",
+  "version": "6.0.1-dev",
   "private": true,
   "license": "MIT",
   "repository": {
@@ -41,8 +41,8 @@
     "@fontsource-variable/noto-sans-tc": "5.3.1"
   },
   "peerDependencies": {
-    "@uninterface/testing": "^0.1.0",
-    "@uninterface/uninterface": "^0.1.0",
+    "@uninterface/testing": "^0.2.0-dev",
+    "@uninterface/uninterface": "^0.2.0-dev",
     "vue": "^3.5.18"
   },
   "peerDependenciesMeta": {
@@ -53,9 +53,9 @@
   "description": "Bootstrap presentation backend for Uninterface.",
   "devDependencies": {
     "@playwright/test": "1.56.1",
-    "@uninterface/testing": "0.1.0",
-    "@uninterface/fonts": "0.1.0",
-    "@uninterface/uninterface": "0.1.0",
+    "@uninterface/testing": "git+https://github.com/uninterface/testing.git#main",
+    "@uninterface/fonts": "git+https://github.com/uninterface/fonts.git#main",
+    "@uninterface/uninterface": "git+https://github.com/uninterface/uninterface.git#main",
     "@vitejs/plugin-vue": "6.0.10",
     "jsdom": "27.4.0",
     "typescript": "5.9.3",
