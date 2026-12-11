@@ -1,6 +1,6 @@
 {
   "name": "@uninterface/backend-bootstrap",
-  "version": "6.0.1-dev",
+  "version": "6.0.2-dev",
   "private": true,
   "license": "MIT",
   "repository": {
@@ -41,8 +41,8 @@
     "@fontsource-variable/noto-sans-tc": "5.3.1"
   },
   "peerDependencies": {
-    "@uninterface/testing": "^0.2.0-dev",
-    "@uninterface/uninterface": "^0.2.0-dev",
+    "@uninterface/testing": "^0.3.0-dev",
+    "@uninterface/uninterface": "^0.3.0-dev",
     "vue": "^3.5.18"
   },
   "peerDependenciesMeta": {
