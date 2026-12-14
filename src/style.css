@@ -169,13 +169,17 @@
 .bootstrap-button-host
   > .btn-icon:has(> .bootstrap-button-icon [data-ui-icon-sized]) {
   min-inline-size: min-content;
+}
+/* Icon-only collection actions can use other variants. Keep the artwork in
+   layout and center Bootstrap's spinner without adding a second flex item. */
+button[aria-busy='true']:has(> .bootstrap-button-label-hidden) {
   position: relative;
 }
-.btn-icon[aria-busy='true']:has(> .bootstrap-button-icon [data-ui-icon-sized])
+button[aria-busy='true']:has(> .bootstrap-button-label-hidden)
   > .bootstrap-button-icon {
   visibility: hidden;
 }
-.btn-icon:has(> .bootstrap-button-icon [data-ui-icon-sized]) > .spinner-border {
+button:has(> .bootstrap-button-label-hidden) > .spinner-border {
   position: absolute;
 }
 .bootstrap-button-status,

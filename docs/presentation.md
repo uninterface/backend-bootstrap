@@ -53,6 +53,9 @@ input behavior.
 
 `UiToggleButton` uses a Bootstrap outline button and its native `.active` state. The application controls the value, so leave the Bootstrap JavaScript toggle plugin off this button. Read-only indicators keep their state visible and skip Tab navigation.
 
+On icon-only actions and toggles, Bootstrap’s `.spinner-border` replaces the artwork in
+the center of the button. The button keeps its dimensions.
+
 Buttons default to secondary and filled. Filled, outline, soft, and text use `btn-solid`,
 `btn-outline`, `btn-subtle`, and `btn-text`. Neutral uses native neutral tokens at rest and
 the toolkit’s semantic hover treatment. [Accent type
