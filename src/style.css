@@ -3484,3 +3484,24 @@ body,
 .bootstrap-tree [role='treeitem'][aria-disabled='true'] {
   opacity: 0.55;
 }
+
+/* A display-only toggle keeps its native state colors without hover feedback. */
+.bootstrap-toggle-button[data-ui-readonly] {
+  pointer-events: none;
+}
+
+/* Keep joined buttons together with local scrolling at narrow widths. */
+.bootstrap-button-group {
+  position: relative;
+  inline-size: fit-content;
+  max-inline-size: 100%;
+  overflow-x: auto;
+}
+
+.bootstrap-button-group > div {
+  vertical-align: top;
+}
+.bootstrap-button-group button:focus-visible {
+  outline: 2px solid currentColor;
+  outline-offset: -3px;
+}

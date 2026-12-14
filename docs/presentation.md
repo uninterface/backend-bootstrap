@@ -49,6 +49,10 @@ input behavior.
 
 ### Buttons
 
+`UiButtonGroup` uses the native `.btn-group` and `.btn-group-vertical` classes. Supply a localized `aria-label` for the group. Its buttons keep independent focus, loading and activation. Both orientations support mixed actions and toggles. The group owns button widths and scrolls locally if its contents exceed the available width.
+
+`UiToggleButton` uses a Bootstrap outline button and its native `.active` state. The application controls the value, so leave the Bootstrap JavaScript toggle plugin off this button. Read-only indicators keep their state visible and skip Tab navigation.
+
 Buttons default to secondary and filled. Filled, outline, soft, and text use `btn-solid`,
 `btn-outline`, `btn-subtle`, and `btn-text`. Neutral uses native neutral tokens at rest and
 the toolkit’s semantic hover treatment. [Accent type

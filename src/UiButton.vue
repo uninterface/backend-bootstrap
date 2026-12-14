@@ -1,4 +1,5 @@
 <script setup lang="ts">
+  import { UiButtonHost } from '@uninterface/uninterface/backend'
   import { useUiZView } from '@uninterface/uninterface/backend'
   useUiZView()
 
@@ -38,7 +39,9 @@
   const controlSize = useControlSize('UiButton')
 </script>
 <template>
-  <span
+  <UiButtonHost
+    :status="loading ? loadingLabel : ''"
+    status-class="visually-hidden bootstrap-button-status"
     class="bootstrap-button-host"
     :data-ui-button-width="buttonWidth()"
     :data-ui-control-frame="frame?.owner"
@@ -77,12 +80,5 @@
         <slot />
       </span>
     </button>
-    <span
-      class="visually-hidden bootstrap-button-status"
-      role="status"
-      aria-live="polite"
-    >
-      {{ loading ? loadingLabel : '' }}
-    </span>
-  </span>
+  </UiButtonHost>
 </template>
