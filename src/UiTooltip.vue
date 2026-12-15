@@ -27,7 +27,6 @@
     () => [anchor.value, placement.value, visible.value],
     async () => {
       const version = ++generation
-      const old = anchor.value?.getAttribute('aria-describedby')
       native?.dispose()
       native = undefined
       contentTarget.value = undefined
@@ -47,12 +46,23 @@
         animation: false,
       })
       native = instance
-      await instance.show()
+      // Bootstrap 6.0.0-alpha.1 assigns its tip ID before show() first
+      // awaits positioning. Restore the host immediately so Core's observer
+      // never adopts that duplicate description as an authored reference.
+      const host = anchor.value
+      const previous = host.getAttribute('aria-describedby')
+      const showing = instance.show()
+      if (previous === null) host.removeAttribute('aria-describedby')
+      else host.setAttribute('aria-describedby', previous)
+      await showing
       if (version !== generation) return
       contentTarget.value =
         instance.tip?.querySelector<HTMLElement>('.tooltip-inner') ?? undefined
-      if (old) anchor.value.setAttribute('aria-describedby', old)
       await nextTick()
+      if (version !== generation) return
+      // The first placement measured the placeholder. Reposition the slotted
+      // content before it can intercept pointer release on the trigger.
+      instance.update()
       describe()
     },
     { flush: 'post' },
