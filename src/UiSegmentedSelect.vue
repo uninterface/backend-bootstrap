@@ -41,8 +41,8 @@
       .flatMap((element) => {
         const key =
           element
-            .closest('[data-uninterface-key]')
-            ?.getAttribute('data-uninterface-key') ??
+            .closest('[data-ui-option-key]')
+            ?.getAttribute('data-ui-option-key') ??
           element.getAttribute('value')
         return key === null || key === undefined ? [] : [{ key, element }]
       })
@@ -84,8 +84,8 @@
     :aria-disabled="binding.disabled || undefined"
     :aria-busy="binding.validating || status.pending || undefined"
     :class="uiFocusPresentation.class"
-    data-uninterface-segmented-select
-    data-uninterface-choice-group
+    data-ui-segmented-select
+    data-ui-choice-group
     class="bootstrap-choice-group"
     @keydown.capture="keydown"
     @focusout="focusout"
@@ -97,7 +97,7 @@
         <label
           v-for="(option, index) in options"
           :key="option.key"
-          :data-uninterface-key="option.key"
+          :data-ui-option-key="option.key"
           class="btn-outline btn-check"
           :class="[
             size,
@@ -130,7 +130,6 @@
     <div
       v-for="item in retained"
       :key="item.key"
-      data-uninterface-retained
       class="mt-2"
     >
       {{ item.label }}
@@ -140,7 +139,7 @@
       :id="`${binding.id}-source-status`"
       role="status"
       :aria-live="status.state === 'error' ? 'off' : undefined"
-      :data-uninterface-source-state="status.state"
+      :data-ui-source-state="status.state"
       :class="status.message ? 'mt-2' : undefined"
     >
       {{ status.message }}

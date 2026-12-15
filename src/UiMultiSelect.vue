@@ -176,7 +176,7 @@
           tabindex="-1"
           :data-bs-value="option.value"
           :data-bs-label="option.label"
-          :data-uninterface-key="option.value"
+          :data-ui-option-key="option.value"
           :aria-selected="value.includes(option.value)"
           :disabled="!available || option.disabled"
           :aria-disabled="!available || option.disabled || undefined"
@@ -238,7 +238,7 @@
   </span>
   <span
     :id="`${binding.id}-source-status`"
-    :data-uninterface-source-state="status.state"
+    :data-ui-source-state="status.state"
     class="visually-hidden bootstrap-select-status"
     role="status"
     :aria-live="status.state === 'error' ? 'off' : undefined"
