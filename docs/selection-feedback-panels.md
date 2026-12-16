@@ -49,6 +49,15 @@ padding changes the notice alignment.
 
 ## Toast and notification targets
 
+Both targets support `feedback.floating.v2`. The viewport follows the active
+managed modal in the application by default. A managed dialog or native
+popover opened inside a delivery delays transfer to a newer modal for the
+whole target. If the host closes first, the target and its open interaction
+return together to the previous modal or page. A covering modal alone does
+not pause expiry. Set `presentation: 'local'` at target creation to keep the
+original overlay destination. In both modes the creating scope owns the
+deliveries and their lifetime.
+
 Both deliveries use native Toast motion. A toast uses a compact body and adjacent close
 button. A notification keeps the native header/body separation. Bootstrap focus-ring tokens
 style the complete surface. Core’s `docs/guides/toasts-and-notifications.md` covers
