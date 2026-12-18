@@ -8,11 +8,11 @@
     useUiFieldDescription,
     useUiFieldFailure,
   } from '@uninterface/uninterface/backend'
-  import type { UiChoiceGroupViewProps } from '@uninterface/uninterface/backend'
+  import type { UiSegmentedSelectViewProps } from '@uninterface/uninterface/backend'
   import { useControlSize } from './controlSize'
 
   defineOptions({ inheritAttrs: false })
-  const props = defineProps<UiChoiceGroupViewProps>()
+  const props = defineProps<UiSegmentedSelectViewProps>()
   const emit = defineEmits<{ choose: [key: string]; blur: [] }>()
   const root = ref<HTMLElement>()
   const size = useControlSize('UiSegmentedSelect')
@@ -94,14 +94,20 @@
       <div
         :class="orientation === 'vertical' ? 'btn-group-vertical' : 'btn-group'"
       >
+        <!-- Bootstrap 6's disabled outline overrides its checked fill. Use
+             the native solid variant to retain a disabled selection. -->
         <label
           v-for="(option, index) in options"
           :key="option.key"
           :data-ui-option-key="option.key"
-          class="btn-outline btn-check"
+          class="btn-check"
           :class="[
             size,
-            option.selected ? 'theme-primary' : 'theme-secondary',
+            option.selected &&
+            (binding.disabled || !available || option.disabled)
+              ? 'btn-solid'
+              : 'btn-outline',
+            `theme-${option.color}`,
             { 'segmented-invalid': failure },
           ]"
         >
@@ -168,6 +174,12 @@
     min-width: max-content;
     flex-direction: column;
   }
+  /* Outline buttons normally fill on hover, which resembles a second selection. */
+  .btn-check:hover:has(input:enabled:not(:checked)) {
+    --bs-btn-hover-bg: var(--bs-theme-bg-subtle);
+    --bs-btn-hover-color: var(--bs-theme-fg);
+    --bs-btn-hover-border-color: var(--bs-theme-border);
+  }
   .btn-group,
   .btn-group-vertical {
     display: flex;
@@ -185,5 +197,17 @@
   }
   .btn-check > small {
     display: block;
+  }
+  @media (forced-colors: active) {
+    /* The checked fill can disappear. Leave the native focus ring its own space.
+       https://www.w3.org/TR/css-color-adjust-1/#forced-colors-properties */
+    .btn-check:has(input:checked)::before {
+      content: '';
+      position: absolute;
+      inset: var(--bs-focus-ring-width);
+      border: 2px solid Highlight;
+      border-radius: inherit;
+      pointer-events: none;
+    }
   }
 </style>
