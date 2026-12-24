@@ -9,10 +9,17 @@
   import ExpandIcon from './icons/expand.vue'
   import CollapseIcon from './icons/collapse.vue'
   import { useControlSize } from './controlSize'
+  import { computed } from 'vue'
   defineOptions({ inheritAttrs: false })
   const props = defineProps<{ binding: UiTreeViewBinding<T> }>()
   defineSlots<UiTreeViewSlots<T>>()
   const size = useControlSize('UiCheckbox')
+  const radioSize = useControlSize('UiRadioGroup')
+  const radio = computed(
+    () =>
+      props.binding.selection === 'single' &&
+      props.binding.singleSelectionIndicator === 'radio',
+  )
   const {
     root,
     uid,
@@ -40,14 +47,14 @@
   >
     <div
       v-if="binding.empty"
-      class="ui-tree-empty"
+      class="bootstrap-tree-empty"
     >
       <slot name="empty" />
     </div>
     <div
       v-for="status in feedback"
       :key="status.key ?? ''"
-      class="ui-tree-status"
+      class="bootstrap-tree-status"
     >
       <slot
         name="feedback"
@@ -71,12 +78,13 @@
           node.context.expandable ? node.context.expanded : undefined
         "
         class="list-group-item list-group-item-action"
-        :class="{ active: node.context.selected }"
-        :style="{ '--ui-tree-depth': node.context.depth - 1 }"
+        :class="{ active: node.context.current }"
+        :style="{ '--bootstrap-tree-depth': node.context.depth - 1 }"
         @click="binding.activate(node.context.key)"
       >
         <span
-          class="ui-tree-disclosure"
+          class="bootstrap-tree-disclosure"
+          data-ui-tree-disclosure
           aria-hidden="true"
           @click.stop="binding.toggle(node.context.key, !node.context.expanded)"
         >
@@ -86,10 +94,9 @@
           />
         </span>
         <input
-          v-if="binding.selection === 'multiple'"
-          type="checkbox"
-          class="check"
-          :class="size"
+          v-if="binding.selection !== 'none'"
+          :type="radio ? 'radio' : 'checkbox'"
+          :class="radio ? ['radio', radioSize] : ['check', size]"
           data-ui-tree-check
           aria-hidden="true"
           tabindex="-1"
@@ -100,17 +107,18 @@
             node.context.disabled ||
             !node.context.selectable
           "
+          @mousedown.prevent
           @click.stop
           @change="checkInput($event, node.context)"
         />
         <span
           :data-ui-tree-key="node.context.key"
-          class="ui-tree-content"
+          class="bootstrap-tree-content"
         >
           <span
             v-if="$slots.icon"
             aria-hidden="true"
-            class="ui-tree-icon"
+            class="bootstrap-tree-icon"
           >
             <slot
               name="icon"
@@ -118,30 +126,42 @@
               :context="node.context"
             />
           </span>
-          <span class="ui-tree-label">
+          <span class="bootstrap-tree-line">
+            <span class="bootstrap-tree-label">
+              <slot
+                :item="node.item"
+                :context="node.context"
+              >
+                {{ node.context.label }}
+              </slot>
+            </span>
             <slot
-              :item="node.item"
-              :context="node.context"
+              v-if="node.loading"
+              name="loading"
+              :id="statusId(node.context.key)"
+            />
+            <span
+              v-if="$slots.end"
+              :id="uid + '-end-' + encodeURIComponent(node.context.key)"
+              class="bootstrap-tree-end"
             >
-              {{ node.context.label }}
-            </slot>
-          </span>
-          <slot
-            v-if="node.loading"
-            name="loading"
-            :id="statusId(node.context.key)"
-          />
-          <span
-            v-if="$slots.end"
-            :id="uid + '-end-' + encodeURIComponent(node.context.key)"
-            class="ui-tree-end"
-          >
+              <slot
+                name="end"
+                :item="node.item"
+                :context="node.context"
+              />
+            </span>
             <slot
-              name="end"
+              name="actions"
               :item="node.item"
               :context="node.context"
             />
           </span>
+          <slot
+            name="description"
+            :item="node.item"
+            :context="node.context"
+          />
         </span>
       </div>
     </div>

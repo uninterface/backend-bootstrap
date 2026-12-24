@@ -21,11 +21,17 @@
       class="bootstrap-collection-card-selection"
     >
       <input
-        type="checkbox"
+        :type="row.radio ? 'radio' : 'checkbox'"
         class="form-check-input"
         :aria-label="row.selectLabel"
-        :checked="row.context.selected"
-        :disabled="!row.context.selectable"
+        :checked="
+          row.context.checkState
+            ? row.context.checkState === 'checked'
+            : row.context.selected
+        "
+        :indeterminate.prop="row.context.checkState === 'mixed'"
+        :aria-busy="row.context.selectionPending || undefined"
+        :disabled="row.context.selectionPending || !row.context.selectable"
         @change="
           row.context.requestSelected(
             ($event.target as HTMLInputElement).checked,

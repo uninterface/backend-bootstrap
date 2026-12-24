@@ -4,6 +4,12 @@ This page describes native presentation and integration limits. For supported li
 capabilities, see the [manifest](../capabilities.json). Column geometry and creation-row
 placement are in [table columns](table-columns.md).
 
+This adapter provides `list.view.v3`, `table.view.v3` and `collection.view.v3`.
+Flat lists, tables and cards default to checkboxes for Single selection.
+Use `single-selection-indicator="radio"` to retain the choice on a repeat
+press. A separate Single table selection column has a visually hidden
+heading. Only Multiple offers a bulk checkbox.
+
 <a id="business-summaries-and-action-variants"></a>
 
 ## Shared collection presentation
@@ -110,3 +116,31 @@ Verify creation, continuation and responsive combinations separately.
 <a id="editable-collection-focus"></a>
 
 See Core’s `docs/guides/collection-editors.md` for editable collection focus.
+
+## Hierarchical collections
+
+Use a Core tree binding with `UiTree`, `UiTreeTable` or `UiTreeCollectionView`.
+This adapter provides `tree.inline.v2`, `tree.table.v1` and `tree.collection.v1`.
+A tree table renders Core's visible rows in a table with a disclosure button
+in the hierarchy cell. Tab reaches controls in document order. On the inline
+tree use the arrow keys to browse, Space to select and Enter to invoke the
+label. A separate disclosure remains available when the label activates a
+business action. Use the actions slot for interactive commands.
+
+The Bootstrap table groups the chevron button, selection control and name in the
+indented hierarchy cell. The bulk check shares the heading in Multiple.
+List group rows place descriptions below the name. The vertical ellipsis
+at the logical end opens a popover or modal.
+
+Bootstrap uses its `radio` class for single selection in trees and tree
+tables. The `check` class supplies checkbox indicators.
+Use `single-selection-indicator="checkbox"` to allow clearing a single
+choice by pressing it again. Flat lists and tables default to checkboxes.
+
+Expansion, loading and selection follow the shared control. Supply one
+hierarchy column, or designate a hierarchy field in the collection view.
+The collection view falls back to its title field. The other layouts are
+`tree`, `tree-inline`, `tree-popover` and `tree-modal`. A change of layout
+can unmount an editor. Keep drafts in the business component by record key.
+Tree pagination is outside this API. For flat cursor pages the existing
+paginator borrows the routes computed by Core's `list.control.v2`.

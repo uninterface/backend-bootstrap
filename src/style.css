@@ -2351,6 +2351,11 @@ body,
 .bootstrap-overlay[data-ui-overlay='popover'][data-ui-column-filter-popover] {
   width: max-content;
 }
+/* Leave room for the label and editor in the two-column detail list. */
+.bootstrap-overlay[data-ui-overlay='popover'][data-ui-tree-details-popover] {
+  --popover-max-width: 24rem;
+  width: var(--popover-max-width);
+}
 
 /* Field peers anchor at their first row; editor/feedback growth goes down.
    Bare actions retain the navbar's centered treatment. */
@@ -3409,38 +3414,92 @@ body,
   display: none;
 }
 
-.bootstrap-tree .ui-tree-content {
-  display: flex;
-  align-items: baseline;
-  gap: 0.5em;
-  flex: 1 1 auto;
-  min-inline-size: 0;
+.bootstrap-tree .list-group-item {
+  display: grid;
+  grid-template-columns: auto auto auto minmax(0, 1fr);
+  align-items: center;
 }
-.bootstrap-tree .ui-tree-label {
+.bootstrap-tree .bootstrap-tree-disclosure,
+.bootstrap-tree .bootstrap-tree-icon {
+  margin-inline-end: 0.375em;
+}
+.bootstrap-tree .bootstrap-tree-content {
+  display: contents;
+}
+.bootstrap-tree-line {
+  grid-column: 4;
+  grid-row: 1;
+  display: flex;
+  align-items: center;
+  min-inline-size: 0;
+  gap: 0.5em;
+}
+.bootstrap-tree [data-ui-tree-controls='description'] {
+  grid-column: 4;
+  grid-row: 2;
+  padding-block: 0.2em 0.4em;
+  font-size: 0.9em;
+  display: block;
+  min-inline-size: 0;
+  white-space: normal;
+  overflow-wrap: anywhere;
+  text-align: start;
+}
+.bootstrap-tree [data-ui-tree-field] {
+  color: var(--bs-fg-body);
+}
+.bootstrap-tree [data-ui-tree-field-label] {
+  color: var(--bs-fg-2);
+}
+.bootstrap-tree [data-ui-tree-controls='actions'] {
+  display: inline-flex;
+  align-items: center;
+  justify-content: flex-end;
+  gap: 0.25em;
+  flex: none;
+}
+.bootstrap-tree [data-ui-tree-controls='actions']:empty {
+  display: none;
+}
+.bootstrap-tree button[data-ui-tree-details] {
+  inline-size: 1.75rem;
+  block-size: 1.75rem;
+  min-inline-size: 0;
+  min-block-size: 0;
+  padding: 0;
+  color: inherit;
+}
+.bootstrap-tree [data-ui-tree-primary] {
+  display: block;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.bootstrap-tree .bootstrap-tree-label {
   flex: 1 1 auto;
   min-inline-size: 0;
   overflow: hidden;
   text-overflow: ellipsis;
   white-space: nowrap;
 }
-.bootstrap-tree .ui-tree-end {
+.bootstrap-tree .bootstrap-tree-end {
   flex: none;
   margin-inline-start: auto;
   text-align: end;
   white-space: nowrap;
 }
-.bootstrap-tree .ui-tree-end:empty {
+.bootstrap-tree .bootstrap-tree-end:empty {
   display: none;
 }
-.bootstrap-tree .ui-tree-icon {
+.bootstrap-tree .bootstrap-tree-icon {
   flex: none;
   align-self: center;
 }
 .bootstrap-tree [data-ui-tree-check] {
-  flex: none;
   margin: 0;
+  margin-inline-end: 0.375em;
 }
-.bootstrap-tree .ui-tree-status {
+.bootstrap-tree .bootstrap-tree-status {
   margin-block-end: 0.5em;
 }
 .bootstrap-tree [role='treeitem']:focus-visible {
@@ -3450,15 +3509,14 @@ body,
 
 .bootstrap-tree > .list-group {
   --bs-list-group-border-width: 0;
+  --bs-list-group-active-bg: var(--bs-primary-bg-subtle);
+  --bs-list-group-active-color: var(--bs-fg-body);
 }
 
 .bootstrap-tree .list-group-item {
-  display: flex;
-  align-items: center;
-  gap: 0.375em;
   min-block-size: 2rem;
   padding-inline-start: min(
-    calc(0.375rem + var(--ui-tree-depth) * min(1.5rem, 8%)),
+    calc(0.375rem + var(--bootstrap-tree-depth) * min(1.5rem, 8%)),
     36%
   );
 }
@@ -3474,13 +3532,13 @@ body,
 .bootstrap-tree .list-group[data-size='check-lg'] > .list-group-item {
   font-size: var(--bs-font-size-lg);
 }
-.bootstrap-tree .ui-tree-disclosure {
+.bootstrap-tree .bootstrap-tree-disclosure {
   display: inline-grid;
   place-items: center;
-  flex: 0 0 1.5rem;
+  inline-size: 1em;
   min-block-size: 1.5rem;
 }
-.bootstrap-tree .ui-tree-disclosure svg {
+.bootstrap-tree .bootstrap-tree-disclosure svg {
   inline-size: 1em;
   block-size: 1em;
 }
@@ -3508,4 +3566,46 @@ body,
 .bootstrap-button-group button:focus-visible {
   outline: 2px solid currentColor;
   outline-offset: -3px;
+}
+
+.bootstrap-tree-cell {
+  display: flex;
+  align-items: center;
+  gap: 0.375em;
+  padding-inline-start: min(calc(var(--bootstrap-tree-level) * 1.5rem), 40%);
+  overflow-wrap: anywhere;
+}
+.bootstrap-tree-cell
+  > :is(button[data-ui-tree-disclosure], .bootstrap-tree-branch-space) {
+  display: inline-grid;
+  place-items: center;
+  flex: 0 0 1.5rem;
+  min-inline-size: 0;
+  block-size: 1.5rem;
+  padding: 0;
+}
+.bootstrap-tree-cell > [data-ui-tree-disclosure] svg {
+  inline-size: 1em;
+  block-size: 1em;
+}
+.bootstrap-tree-cell > input {
+  flex: none;
+  margin: 0;
+}
+
+.bootstrap-tree-cell[aria-current],
+.bootstrap-tree [data-ui-tree-primary][aria-current] {
+  text-decoration: underline double;
+  text-underline-offset: 0.2em;
+}
+[data-ui-collection-row][aria-current='true'] {
+  outline: 2px solid currentColor;
+  outline-offset: -2px;
+}
+
+.bootstrap-table-header > input[type='checkbox'] {
+  margin: 0;
+  margin-inline-end: 0.5em;
+  flex: none;
+  align-self: center;
 }

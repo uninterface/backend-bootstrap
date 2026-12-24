@@ -49,6 +49,8 @@
         <li
           v-for="row in rows"
           :key="row.key"
+          data-ui-collection-row
+          :aria-current="row.context.current || undefined"
           :ref="(element) => rowRef(row.key, element)"
           :data-selectable="selection !== 'none' || undefined"
         >
@@ -58,10 +60,18 @@
           >
             <input
               class="form-check-input"
-              type="checkbox"
+              :type="row.radio ? 'radio' : 'checkbox'"
               :aria-label="row.selectLabel"
-              :checked="row.context.selected"
-              :disabled="!row.context.selectable"
+              :checked="
+                row.context.checkState
+                  ? row.context.checkState === 'checked'
+                  : row.context.selected
+              "
+              :indeterminate.prop="row.context.checkState === 'mixed'"
+              :aria-busy="row.context.selectionPending || undefined"
+              :disabled="
+                row.context.selectionPending || !row.context.selectable
+              "
               @change="
                 row.context.requestSelected(
                   ($event.target as HTMLInputElement).checked,

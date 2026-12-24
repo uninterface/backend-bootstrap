@@ -1,5 +1,6 @@
 <script setup lang="ts">
   import { computed } from 'vue'
+  import TableRowCheck from './TableRowCheck.vue'
   import FilterButton from './TableFilterButton.vue'
   import AddRow from './TableAddRow.vue'
   import SortIcon from './icons/sort.vue'
@@ -20,9 +21,21 @@
   } from '@uninterface/uninterface/backend'
   import Status from './CollectionStatus.vue'
   const props = defineProps<UiTableViewProps>()
+  function changePage(event: Event) {
+    const input = event.currentTarget as HTMLInputElement
+    const requested = input.checked
+    // A declined bulk request leaves the controlled header unchanged.
+    input.checked = props.pageSelected
+    input.indeterminate = props.pageMixed
+    props.selectPage(requested)
+  }
   const { root, target, sentinel, rowRef, id, failure } =
     useUiCollectionView(props)
-  const sizing = useUiTableSizing(props, root, id, { minimumHeader: true })
+  const sizing = useUiTableSizing(props, root, id, {
+    minimumHeader: true,
+    selectionInHierarchy: true,
+  })
+  const { selectionColumn } = sizing
   const addGeometry = useUiTableAddRow({
     enabled: () => Boolean(props.addRow),
     bounded: () => props.height === 'full',
@@ -36,11 +49,11 @@
       ),
   })
   const addTracks = computed(() => [
-    ...(props.selection === 'none' ? [] : [sizing.selectionWidth.value]),
+    ...(!selectionColumn.value ? [] : [sizing.selectionWidth.value]),
     ...props.columns.map((column) => sizing.width(column.key)),
   ])
   const addKeys = computed(() => [
-    ...(props.selection === 'none' ? [] : ['selection']),
+    ...(!selectionColumn.value ? [] : ['selection']),
     ...props.columns.map((column) => column.key),
   ])
   const loadingSurface = {
@@ -80,7 +93,7 @@
       >
         <colgroup>
           <col
-            v-if="selection !== 'none'"
+            v-if="selectionColumn"
             :style="{ width: `${sizing.selectionWidth.value}px` }"
           />
           <col
@@ -92,22 +105,25 @@
         <thead>
           <tr>
             <th
-              v-if="selection !== 'none'"
+              v-if="selectionColumn"
               scope="col"
             >
               <input
                 v-if="selection === 'multiple'"
-                class="form-check-input"
+                class="check"
                 type="checkbox"
                 :aria-label="selectPageLabel"
                 :checked="pageSelected"
                 :indeterminate="pageMixed"
                 :disabled="!canSelectPage"
-                @change="
-                  selectPage(($event.target as HTMLInputElement).checked)
-                "
+                @change="changePage"
               />
-              <span v-else>{{ selectPageLabel }}</span>
+              <span
+                v-else
+                class="visually-hidden"
+              >
+                {{ selectionLabel }}
+              </span>
             </th>
             <th
               v-for="(column, index) in columns"
@@ -125,6 +141,18 @@
                   display: 'inline-flex',
                 }"
               >
+                <input
+                  @click.stop
+                  @keydown.stop
+                  v-if="column.hierarchy && selection === 'multiple'"
+                  class="check"
+                  type="checkbox"
+                  :aria-label="selectPageLabel"
+                  :checked="pageSelected"
+                  :indeterminate="pageMixed"
+                  :disabled="!canSelectPage"
+                  @change="changePage"
+                />
                 <button
                   class="bootstrap-table-sort bootstrap-control-focus"
                   v-if="column.sortable"
@@ -201,22 +229,11 @@
           <tr
             v-for="row in rows"
             :key="row.key"
+            data-ui-collection-row
+            :aria-current="row.context.current || undefined"
             :ref="(element) => rowRef(row.key, element)"
           >
-            <td v-if="selection !== 'none'">
-              <input
-                class="form-check-input"
-                type="checkbox"
-                :aria-label="row.selectLabel"
-                :checked="row.context.selected"
-                :disabled="!row.context.selectable"
-                @change="
-                  row.context.requestSelected(
-                    ($event.target as HTMLInputElement).checked,
-                  )
-                "
-              />
-            </td>
+            <td v-if="selectionColumn"><TableRowCheck :row="row" /></td>
             <td
               v-for="column in columns"
               :key="column.key"
@@ -229,6 +246,9 @@
               >
                 <slot
                   name="cell"
+                  :selection-row="
+                    column.hierarchy && selection !== 'none' ? row : undefined
+                  "
                   :row="row"
                   :column="column"
                 />
@@ -244,9 +264,7 @@
           </tr>
           <tr v-if="empty">
             <td
-              :colspan="
-                Math.max(1, columns.length + (selection === 'none' ? 0 : 1))
-              "
+              :colspan="Math.max(1, columns.length + (selectionColumn ? 1 : 0))"
             >
               <div data-collection-empty>
                 <slot
@@ -263,9 +281,7 @@
             data-collection-continuation
           >
             <td
-              :colspan="
-                Math.max(1, columns.length + (selection === 'none' ? 0 : 1))
-              "
+              :colspan="Math.max(1, columns.length + (selectionColumn ? 1 : 0))"
             >
               <div
                 v-if="failed && failurePlacement === 'append' && !loading"
@@ -317,9 +333,7 @@
             class="bootstrap-table-add-track"
           >
             <td
-              :colspan="
-                Math.max(1, columns.length + (selection === 'none' ? 0 : 1))
-              "
+              :colspan="Math.max(1, columns.length + (selectionColumn ? 1 : 0))"
             >
               <AddRow
                 :tracks="addTracks"
@@ -338,7 +352,7 @@
           :aria-label="dataSummary.label"
         >
           <tr>
-            <td v-if="selection !== 'none'" />
+            <td v-if="selectionColumn" />
             <td
               v-for="(column, index) in columns"
               v-show="
