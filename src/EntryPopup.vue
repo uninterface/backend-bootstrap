@@ -114,7 +114,9 @@
         document.addEventListener('focusin', outside)
         await nextTick()
         if (active)
-          (menu.querySelector<HTMLElement>(menuItemSelector) ?? menu).focus()
+          (menu.querySelector<HTMLElement>(menuItemSelector) ?? menu).focus({
+            preventScroll: true,
+          })
       })
       watch([effectivePoint, () => props.anchor], () =>
         native?.setReference(reference()),

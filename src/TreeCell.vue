@@ -17,6 +17,7 @@
 </script>
 <template>
   <div
+    data-ui-move-node
     class="bootstrap-tree-cell"
     :style="{ '--bootstrap-tree-level': depth - 1 }"
     :aria-current="current || undefined"
